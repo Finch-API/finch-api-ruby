@@ -4,6 +4,7 @@ module FinchAPI
       def forward: (
         method_: String,
         route: String,
+        ?entity_ids: ::Array[String],
         ?data: String?,
         ?params: ::Hash[Symbol, top?]?,
         ?request_headers: ::Hash[Symbol, top?]?,

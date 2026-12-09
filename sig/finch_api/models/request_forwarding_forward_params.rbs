@@ -4,6 +4,7 @@ module FinchAPI
       {
         method_: String,
         route: String,
+        entity_ids: ::Array[String],
         data: String?,
         params: ::Hash[Symbol, top?]?,
         request_headers: ::Hash[Symbol, top?]?
@@ -18,6 +19,10 @@ module FinchAPI
 
       attr_accessor route: String
 
+      attr_reader entity_ids: ::Array[String]?
+
+      def entity_ids=: (::Array[String]) -> ::Array[String]
+
       attr_accessor data: String?
 
       attr_accessor params: ::Hash[Symbol, top?]?
@@ -27,6 +32,7 @@ module FinchAPI
       def initialize: (
         method_: String,
         route: String,
+        ?entity_ids: ::Array[String],
         ?data: String?,
         ?params: ::Hash[Symbol, top?]?,
         ?request_headers: ::Hash[Symbol, top?]?,
@@ -36,6 +42,7 @@ module FinchAPI
       def to_hash: -> {
         method_: String,
         route: String,
+        entity_ids: ::Array[String],
         data: String?,
         params: ::Hash[Symbol, top?]?,
         request_headers: ::Hash[Symbol, top?]?,

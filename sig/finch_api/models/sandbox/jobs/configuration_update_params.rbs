@@ -3,15 +3,26 @@ module FinchAPI
     module Sandbox
       module Jobs
         type configuration_update_params =
-          {  } & FinchAPI::Internal::Type::request_parameters
+          { entity_ids: ::Array[String] }
+          & FinchAPI::Internal::Type::request_parameters
 
         class ConfigurationUpdateParams < FinchAPI::Models::Sandbox::Jobs::SandboxJobConfiguration
           extend FinchAPI::Internal::Type::RequestParameters::Converter
           include FinchAPI::Internal::Type::RequestParameters
 
-          def initialize: (?request_options: FinchAPI::request_opts) -> void
+          def entity_ids: -> ::Array[String]?
 
-          def to_hash: -> { request_options: FinchAPI::RequestOptions }
+          def entity_ids=: (::Array[String] _) -> ::Array[String]
+
+          def initialize: (
+            ?entity_ids: ::Array[String],
+            ?request_options: FinchAPI::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            entity_ids: ::Array[String],
+            request_options: FinchAPI::RequestOptions
+          }
         end
       end
     end

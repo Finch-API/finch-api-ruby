@@ -15,6 +15,16 @@ module FinchAPI
             )
           end
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         # Number of items to return
         sig { returns(T.nilable(Integer)) }
         attr_reader :limit
@@ -31,12 +41,18 @@ module FinchAPI
 
         sig do
           params(
+            entity_ids: T::Array[String],
             limit: Integer,
             offset: Integer,
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           # Number of items to return
           limit: nil,
           # Index to start from (defaults to 0)
@@ -48,6 +64,7 @@ module FinchAPI
         sig do
           override.returns(
             {
+              entity_ids: T::Array[String],
               limit: Integer,
               offset: Integer,
               request_options: FinchAPI::RequestOptions

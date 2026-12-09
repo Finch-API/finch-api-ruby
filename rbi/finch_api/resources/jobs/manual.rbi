@@ -13,10 +13,19 @@ module FinchAPI
         sig do
           params(
             job_id: String,
+            entity_ids: T::Array[String],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(FinchAPI::Jobs::ManualAsyncJob)
         end
-        def retrieve(job_id, request_options: {})
+        def retrieve(
+          job_id,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
+          request_options: {}
+        )
         end
 
         # @api private

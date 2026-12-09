@@ -69,6 +69,16 @@ module FinchAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :primary_phone_number
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         sig do
           params(
             accounts:
@@ -93,6 +103,7 @@ module FinchAPI
               T.nilable(T::Array[T.nilable(FinchAPI::Location::OrHash)]),
             primary_email: T.nilable(String),
             primary_phone_number: T.nilable(String),
+            entity_ids: T::Array[String],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
@@ -113,6 +124,11 @@ module FinchAPI
           # The phone number of the main administrator on the account. Format: E.164, with
           # extension where applicable, e.g. `+NNNNNNNNNNN xExtension`
           primary_phone_number:,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           request_options: {}
         )
         end
@@ -138,6 +154,7 @@ module FinchAPI
               locations: T.nilable(T::Array[T.nilable(FinchAPI::Location)]),
               primary_email: T.nilable(String),
               primary_phone_number: T.nilable(String),
+              entity_ids: T::Array[String],
               request_options: FinchAPI::RequestOptions
             }
           )

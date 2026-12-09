@@ -2,7 +2,10 @@ module FinchAPI
   module Models
     module Sandbox
       type job_create_params =
-        { type: FinchAPI::Models::Sandbox::JobCreateParams::type_ }
+        {
+          type: FinchAPI::Models::Sandbox::JobCreateParams::type_,
+          entity_ids: ::Array[String]
+        }
         & FinchAPI::Internal::Type::request_parameters
 
       class JobCreateParams < FinchAPI::Internal::Type::BaseModel
@@ -11,13 +14,19 @@ module FinchAPI
 
         attr_accessor type: FinchAPI::Models::Sandbox::JobCreateParams::type_
 
+        attr_reader entity_ids: ::Array[String]?
+
+        def entity_ids=: (::Array[String]) -> ::Array[String]
+
         def initialize: (
           type: FinchAPI::Models::Sandbox::JobCreateParams::type_,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> void
 
         def to_hash: -> {
           type: FinchAPI::Models::Sandbox::JobCreateParams::type_,
+          entity_ids: ::Array[String],
           request_options: FinchAPI::RequestOptions
         }
 

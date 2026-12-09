@@ -9,9 +9,11 @@ module FinchAPI
         #
         # Add new individuals to a sandbox company
         #
-        # @overload create(body: nil, request_options: {})
+        # @overload create(entity_ids: nil, body: nil, request_options: {})
         #
-        # @param body [Array<FinchAPI::Models::Sandbox::DirectoryCreateParams::Body>] Array of individuals to create. Takes all combined fields from `/individual` and
+        # @param entity_ids [Array<String>] Query param: The entity IDs to specify which entities' data to access. Provide e
+        #
+        # @param body [Array<FinchAPI::Models::Sandbox::DirectoryCreateParams::Body>] Body param: Array of individuals to create. Takes all combined fields from `/ind
         #
         # @param request_options [FinchAPI::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -20,9 +22,11 @@ module FinchAPI
         # @see FinchAPI::Models::Sandbox::DirectoryCreateParams
         def create(params = {})
           parsed, options = FinchAPI::Sandbox::DirectoryCreateParams.dump_request(params)
+          query = FinchAPI::Internal::Util.encode_query_params(parsed.except(:body))
           @client.request(
             method: :post,
             path: "sandbox/directory",
+            query: query,
             body: parsed[:body],
             model: FinchAPI::Internal::Type::ArrayOf[FinchAPI::Internal::Type::Unknown],
             security: {bearer_auth: true},

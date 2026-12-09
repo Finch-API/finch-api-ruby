@@ -8,6 +8,7 @@ module FinchAPI
         sig do
           params(
             individual_id: String,
+            entity_ids: T::Array[String],
             dob: T.nilable(String),
             emails:
               T.nilable(
@@ -46,33 +47,43 @@ module FinchAPI
           ).returns(FinchAPI::Models::Sandbox::IndividualUpdateResponse)
         end
         def update(
+          # Path param
           individual_id,
+          # Query param: The entity IDs to specify which entities' data to access. Provide
+          # exactly one entity ID per request; a maximum of one is accepted. Required when
+          # the connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
+          # Body param
           dob: nil,
+          # Body param
           emails: nil,
-          # Social Security Number of the individual in **encrypted** format. This field is
-          # only available with the `ssn` scope enabled and the
+          # Body param: Social Security Number of the individual in **encrypted** format.
+          # This field is only available with the `ssn` scope enabled and the
           # `options: { include: ['ssn'] }` param set in the body.
           encrypted_ssn: nil,
-          # The EEOC-defined ethnicity of the individual.
+          # Body param: The EEOC-defined ethnicity of the individual.
           ethnicity: nil,
-          # The legal first name of the individual.
+          # Body param: The legal first name of the individual.
           first_name: nil,
-          # The gender of the individual.
+          # Body param: The gender of the individual.
           gender: nil,
-          # The legal last name of the individual.
+          # Body param: The legal last name of the individual.
           last_name: nil,
-          # The employee's marital status, used for beneficiary designation and spousal
-          # consent workflows.
+          # Body param: The employee's marital status, used for beneficiary designation and
+          # spousal consent workflows.
           marital_status: nil,
-          # The legal middle name of the individual.
+          # Body param: The legal middle name of the individual.
           middle_name: nil,
+          # Body param
           phone_numbers: nil,
-          # The preferred name of the individual.
+          # Body param: The preferred name of the individual.
           preferred_name: nil,
+          # Body param
           residence: nil,
-          # Social Security Number of the individual. This field is only available with the
-          # `ssn` scope enabled and the `options: { include: ['ssn'] }` param set in the
-          # body.
+          # Body param: Social Security Number of the individual. This field is only
+          # available with the `ssn` scope enabled and the `options: { include: ['ssn'] }`
+          # param set in the body.
           # [Click here to learn more about enabling the SSN field](/developer-resources/Enable-SSN-Field).
           ssn: nil,
           request_options: {}

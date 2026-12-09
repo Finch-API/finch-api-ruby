@@ -25,6 +25,16 @@ module FinchAPI
         end
         attr_accessor :body
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         sig do
           params(
             body:
@@ -32,10 +42,19 @@ module FinchAPI
                 FinchAPI::Jobs::AutomatedCreateParams::Body::DataSyncAll::OrHash,
                 FinchAPI::Jobs::AutomatedCreateParams::Body::W4FormEmployeeSync::OrHash
               ),
+            entity_ids: T::Array[String],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
-        def self.new(body:, request_options: {})
+        def self.new(
+          body:,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
+          request_options: {}
+        )
         end
 
         sig do
@@ -46,6 +65,7 @@ module FinchAPI
                   FinchAPI::Jobs::AutomatedCreateParams::Body::DataSyncAll,
                   FinchAPI::Jobs::AutomatedCreateParams::Body::W4FormEmployeeSync
                 ),
+              entity_ids: T::Array[String],
               request_options: FinchAPI::RequestOptions
             }
           )

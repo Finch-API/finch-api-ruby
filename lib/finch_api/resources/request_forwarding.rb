@@ -11,17 +11,19 @@ module FinchAPI
       # Forward allows you to push or pull data models directly against an integration's
       # API.
       #
-      # @overload forward(method_:, route:, data: nil, params: nil, request_headers: nil, request_options: {})
+      # @overload forward(method_:, route:, entity_ids: nil, data: nil, params: nil, request_headers: nil, request_options: {})
       #
-      # @param method_ [String] The HTTP method for the forwarded request. Valid values include: `GET` , `POST`
+      # @param method_ [String] Body param: The HTTP method for the forwarded request. Valid values include: `GE
       #
-      # @param route [String] The URL route path for the forwarded request. This value must begin with a forwa
+      # @param route [String] Body param: The URL route path for the forwarded request. This value must begin
       #
-      # @param data [String, nil] The body for the forwarded request. This value must be specified as either a str
+      # @param entity_ids [Array<String>] Query param: The entity IDs to specify which entities' data to access. Provide e
       #
-      # @param params [Hash{Symbol=>Object, nil}, nil] The query parameters for the forwarded request. This value must be specified as
+      # @param data [String, nil] Body param: The body for the forwarded request. This value must be specified as
       #
-      # @param request_headers [Hash{Symbol=>Object, nil}, nil] The HTTP headers to include on the forwarded request. This value must be specifi
+      # @param params [Hash{Symbol=>Object, nil}, nil] Body param: The query parameters for the forwarded request. This value must be s
+      #
+      # @param request_headers [Hash{Symbol=>Object, nil}, nil] Body param: The HTTP headers to include on the forwarded request. This value mus
       #
       # @param request_options [FinchAPI::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -29,11 +31,14 @@ module FinchAPI
       #
       # @see FinchAPI::Models::RequestForwardingForwardParams
       def forward(params)
+        query_params = [:entity_ids]
         parsed, options = FinchAPI::RequestForwardingForwardParams.dump_request(params)
+        query = FinchAPI::Internal::Util.encode_query_params(parsed.slice(*query_params))
         @client.request(
           method: :post,
           path: "forward",
-          body: parsed,
+          query: query,
+          body: parsed.except(*query_params),
           model: FinchAPI::Models::RequestForwardingForwardResponse,
           security: {bearer_auth: true},
           options: options

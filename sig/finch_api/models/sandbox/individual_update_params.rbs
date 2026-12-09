@@ -4,6 +4,7 @@ module FinchAPI
       type individual_update_params =
         {
           individual_id: String,
+          entity_ids: ::Array[String],
           dob: String?,
           emails: ::Array[FinchAPI::Sandbox::IndividualUpdateParams::Email]?,
           encrypted_ssn: String?,
@@ -25,6 +26,10 @@ module FinchAPI
         include FinchAPI::Internal::Type::RequestParameters
 
         attr_accessor individual_id: String
+
+        attr_reader entity_ids: ::Array[String]?
+
+        def entity_ids=: (::Array[String]) -> ::Array[String]
 
         attr_accessor dob: String?
 
@@ -54,6 +59,7 @@ module FinchAPI
 
         def initialize: (
           individual_id: String,
+          ?entity_ids: ::Array[String],
           ?dob: String?,
           ?emails: ::Array[FinchAPI::Sandbox::IndividualUpdateParams::Email]?,
           ?encrypted_ssn: String?,
@@ -72,6 +78,7 @@ module FinchAPI
 
         def to_hash: -> {
           individual_id: String,
+          entity_ids: ::Array[String],
           dob: String?,
           emails: ::Array[FinchAPI::Sandbox::IndividualUpdateParams::Email]?,
           encrypted_ssn: String?,

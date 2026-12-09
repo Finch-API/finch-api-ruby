@@ -25,6 +25,16 @@ module FinchAPI
       sig { returns(String) }
       attr_accessor :route
 
+      # The entity IDs to specify which entities' data to access. Provide exactly one
+      # entity ID per request; a maximum of one is accepted. Required when the
+      # connection has more than one entity — omitting it returns a `400`
+      # `invalid_request_error`. Optional for single-entity connections.
+      sig { returns(T.nilable(T::Array[String])) }
+      attr_reader :entity_ids
+
+      sig { params(entity_ids: T::Array[String]).void }
+      attr_writer :entity_ids
+
       # The body for the forwarded request. This value must be specified as either a
       # string or a valid JSON object.
       sig { returns(T.nilable(String)) }
@@ -45,6 +55,7 @@ module FinchAPI
         params(
           method_: String,
           route: String,
+          entity_ids: T::Array[String],
           data: T.nilable(String),
           params: T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
           request_headers: T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
@@ -59,6 +70,11 @@ module FinchAPI
         # forward-slash ( / ) and may only contain alphanumeric characters, hyphens, and
         # underscores.
         route:,
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        entity_ids: nil,
         # The body for the forwarded request. This value must be specified as either a
         # string or a valid JSON object.
         data: nil,
@@ -78,6 +94,7 @@ module FinchAPI
           {
             method_: String,
             route: String,
+            entity_ids: T::Array[String],
             data: T.nilable(String),
             params: T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
             request_headers: T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),

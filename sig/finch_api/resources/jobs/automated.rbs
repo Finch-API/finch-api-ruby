@@ -4,15 +4,18 @@ module FinchAPI
       class Automated
         def create: (
           body: FinchAPI::Models::Jobs::AutomatedCreateParams::body,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> FinchAPI::Models::Jobs::AutomatedCreateResponse
 
         def retrieve: (
           String job_id,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> FinchAPI::Jobs::AutomatedAsyncJob
 
         def list: (
+          ?entity_ids: ::Array[String],
           ?limit: Integer,
           ?offset: Integer,
           ?request_options: FinchAPI::request_opts

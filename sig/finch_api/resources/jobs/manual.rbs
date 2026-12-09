@@ -4,6 +4,7 @@ module FinchAPI
       class Manual
         def retrieve: (
           String job_id,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> FinchAPI::Jobs::ManualAsyncJob
 

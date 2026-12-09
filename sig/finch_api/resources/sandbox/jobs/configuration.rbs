@@ -4,12 +4,14 @@ module FinchAPI
       class Jobs
         class Configuration
           def retrieve: (
+            ?entity_ids: ::Array[String],
             ?request_options: FinchAPI::request_opts
           ) -> FinchAPI::Models::Sandbox::Jobs::configuration_retrieve_response
 
           def update: (
             completion_status: FinchAPI::Models::Sandbox::Jobs::SandboxJobConfiguration::completion_status,
             type: FinchAPI::Models::Sandbox::Jobs::SandboxJobConfiguration::type_,
+            ?entity_ids: ::Array[String],
             ?request_options: FinchAPI::request_opts
           ) -> FinchAPI::Sandbox::Jobs::SandboxJobConfiguration
 

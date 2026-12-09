@@ -3,12 +3,19 @@ module FinchAPI
     module Sandbox
       module Connections
         type account_update_params =
-          { connection_status: FinchAPI::Models::connection_status_type }
+          {
+            entity_ids: ::Array[String],
+            connection_status: FinchAPI::Models::connection_status_type
+          }
           & FinchAPI::Internal::Type::request_parameters
 
         class AccountUpdateParams < FinchAPI::Internal::Type::BaseModel
           extend FinchAPI::Internal::Type::RequestParameters::Converter
           include FinchAPI::Internal::Type::RequestParameters
+
+          attr_reader entity_ids: ::Array[String]?
+
+          def entity_ids=: (::Array[String]) -> ::Array[String]
 
           attr_reader connection_status: FinchAPI::Models::connection_status_type?
 
@@ -17,11 +24,13 @@ module FinchAPI
           ) -> FinchAPI::Models::connection_status_type
 
           def initialize: (
+            ?entity_ids: ::Array[String],
             ?connection_status: FinchAPI::Models::connection_status_type,
             ?request_options: FinchAPI::request_opts
           ) -> void
 
           def to_hash: -> {
+            entity_ids: ::Array[String],
             connection_status: FinchAPI::Models::connection_status_type,
             request_options: FinchAPI::RequestOptions
           }

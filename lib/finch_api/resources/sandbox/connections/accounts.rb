@@ -37,23 +37,32 @@ module FinchAPI
             )
           end
 
+          # Some parameter documentations has been truncated, see
+          # {FinchAPI::Models::Sandbox::Connections::AccountUpdateParams} for more details.
+          #
           # Update an existing sandbox account. Change the connection status to understand
           # how the Finch API responds.
           #
-          # @overload update(connection_status: nil, request_options: {})
+          # @overload update(entity_ids: nil, connection_status: nil, request_options: {})
           #
-          # @param connection_status [Symbol, FinchAPI::Models::ConnectionStatusType]
+          # @param entity_ids [Array<String>] Query param: The entity IDs to specify which entities' data to access. Provide e
+          #
+          # @param connection_status [Symbol, FinchAPI::Models::ConnectionStatusType] Body param
+          #
           # @param request_options [FinchAPI::RequestOptions, Hash{Symbol=>Object}, nil]
           #
           # @return [FinchAPI::Models::Sandbox::Connections::AccountUpdateResponse]
           #
           # @see FinchAPI::Models::Sandbox::Connections::AccountUpdateParams
           def update(params = {})
+            query_params = [:entity_ids]
             parsed, options = FinchAPI::Sandbox::Connections::AccountUpdateParams.dump_request(params)
+            query = FinchAPI::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               method: :put,
               path: "sandbox/connections/accounts",
-              body: parsed,
+              query: query,
+              body: parsed.except(*query_params),
               model: FinchAPI::Models::Sandbox::Connections::AccountUpdateResponse,
               security: {bearer_auth: true},
               options: options

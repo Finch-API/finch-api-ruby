@@ -18,6 +18,16 @@ module FinchAPI
         sig { returns(String) }
         attr_accessor :individual_id
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         # The employer defined benefit eligibility class that groups an employee into a
         # set of eligible benefit plans, as stored by the provider. Null when not
         # configured.
@@ -187,6 +197,7 @@ module FinchAPI
         sig do
           params(
             individual_id: String,
+            entity_ids: T::Array[String],
             benefit_eligibility_class: T.nilable(String),
             class_code: T.nilable(String),
             custom_fields:
@@ -237,6 +248,11 @@ module FinchAPI
         end
         def self.new(
           individual_id:,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           # The employer defined benefit eligibility class that groups an employee into a
           # set of eligible benefit plans, as stored by the provider. Null when not
           # configured.
@@ -299,6 +315,7 @@ module FinchAPI
           override.returns(
             {
               individual_id: String,
+              entity_ids: T::Array[String],
               benefit_eligibility_class: T.nilable(String),
               class_code: T.nilable(String),
               custom_fields:
