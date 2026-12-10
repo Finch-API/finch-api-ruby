@@ -8,10 +8,8 @@ module FinchAPI
         # @!attribute body
         #   Specific information about the job, such as individual statuses for batch jobs.
         #
-        #   @return [Array<Object, nil>, nil]
-        required :body,
-                 FinchAPI::Internal::Type::ArrayOf[FinchAPI::Internal::Type::Unknown, nil?: true],
-                 nil?: true
+        #   @return [Array<Object>, nil]
+        required :body, FinchAPI::Internal::Type::ArrayOf[FinchAPI::Internal::Type::Unknown], nil?: true
 
         # @!attribute job_id
         #
@@ -34,7 +32,7 @@ module FinchAPI
         #   Some parameter documentations has been truncated, see
         #   {FinchAPI::Models::Jobs::ManualAsyncJob} for more details.
         #
-        #   @param body [Array<Object, nil>, nil] Specific information about the job, such as individual statuses for batch jobs.
+        #   @param body [Array<Object>, nil] Specific information about the job, such as individual statuses for batch jobs.
         #
         #   @param job_id [String]
         #

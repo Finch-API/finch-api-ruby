@@ -10,7 +10,7 @@ module FinchAPI
           end
 
         # Specific information about the job, such as individual statuses for batch jobs.
-        sig { returns(T.nilable(T::Array[T.nilable(T.anything)])) }
+        sig { returns(T.nilable(T::Array[T.anything])) }
         attr_accessor :body
 
         sig { returns(String) }
@@ -26,7 +26,7 @@ module FinchAPI
 
         sig do
           params(
-            body: T.nilable(T::Array[T.nilable(T.anything)]),
+            body: T.nilable(T::Array[T.anything]),
             job_id: String,
             sla_deadline: Time,
             status: FinchAPI::Jobs::ManualAsyncJob::Status::OrSymbol
@@ -46,7 +46,7 @@ module FinchAPI
         sig do
           override.returns(
             {
-              body: T.nilable(T::Array[T.nilable(T.anything)]),
+              body: T.nilable(T::Array[T.anything]),
               job_id: String,
               sla_deadline: Time,
               status: FinchAPI::Jobs::ManualAsyncJob::Status::TaggedSymbol
