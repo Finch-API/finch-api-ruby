@@ -6,6 +6,7 @@ module FinchAPI
 
         def create: (
           type: FinchAPI::Models::Sandbox::JobCreateParams::type_,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> FinchAPI::Models::Sandbox::JobCreateResponse
 

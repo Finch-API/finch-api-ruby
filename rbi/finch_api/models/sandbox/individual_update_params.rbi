@@ -18,6 +18,16 @@ module FinchAPI
         sig { returns(String) }
         attr_accessor :individual_id
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         sig { returns(T.nilable(String)) }
         attr_accessor :dob
 
@@ -112,6 +122,7 @@ module FinchAPI
         sig do
           params(
             individual_id: String,
+            entity_ids: T::Array[String],
             dob: T.nilable(String),
             emails:
               T.nilable(
@@ -151,6 +162,11 @@ module FinchAPI
         end
         def self.new(
           individual_id:,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           dob: nil,
           emails: nil,
           # Social Security Number of the individual in **encrypted** format. This field is
@@ -187,6 +203,7 @@ module FinchAPI
           override.returns(
             {
               individual_id: String,
+              entity_ids: T::Array[String],
               dob: T.nilable(String),
               emails:
                 T.nilable(

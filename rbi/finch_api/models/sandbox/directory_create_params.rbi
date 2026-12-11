@@ -15,6 +15,16 @@ module FinchAPI
             )
           end
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         # Array of individuals to create. Takes all combined fields from `/individual` and
         # `/employment` endpoints. All fields are optional.
         sig do
@@ -34,12 +44,18 @@ module FinchAPI
 
         sig do
           params(
+            entity_ids: T::Array[String],
             body:
               T::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body::OrHash],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           # Array of individuals to create. Takes all combined fields from `/individual` and
           # `/employment` endpoints. All fields are optional.
           body: nil,
@@ -50,6 +66,7 @@ module FinchAPI
         sig do
           override.returns(
             {
+              entity_ids: T::Array[String],
               body: T::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body],
               request_options: FinchAPI::RequestOptions
             }

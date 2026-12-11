@@ -2,7 +2,8 @@ module FinchAPI
   module Models
     module Jobs
       type automated_retrieve_params =
-        { job_id: String } & FinchAPI::Internal::Type::request_parameters
+        { job_id: String, entity_ids: ::Array[String] }
+        & FinchAPI::Internal::Type::request_parameters
 
       class AutomatedRetrieveParams < FinchAPI::Internal::Type::BaseModel
         extend FinchAPI::Internal::Type::RequestParameters::Converter
@@ -10,13 +11,19 @@ module FinchAPI
 
         attr_accessor job_id: String
 
+        attr_reader entity_ids: ::Array[String]?
+
+        def entity_ids=: (::Array[String]) -> ::Array[String]
+
         def initialize: (
           job_id: String,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> void
 
         def to_hash: -> {
           job_id: String,
+          entity_ids: ::Array[String],
           request_options: FinchAPI::RequestOptions
         }
       end

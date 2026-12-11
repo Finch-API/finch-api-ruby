@@ -12,6 +12,7 @@ module FinchAPI
           ) -> FinchAPI::Models::Sandbox::Connections::AccountCreateResponse
 
           def update: (
+            ?entity_ids: ::Array[String],
             ?connection_status: FinchAPI::Models::connection_status_type,
             ?request_options: FinchAPI::request_opts
           ) -> FinchAPI::Models::Sandbox::Connections::AccountUpdateResponse

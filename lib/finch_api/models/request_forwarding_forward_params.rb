@@ -22,6 +22,15 @@ module FinchAPI
       #   @return [String]
       required :route, String
 
+      # @!attribute entity_ids
+      #   The entity IDs to specify which entities' data to access. Provide exactly one
+      #   entity ID per request; a maximum of one is accepted. Required when the
+      #   connection has more than one entity — omitting it returns a `400`
+      #   `invalid_request_error`. Optional for single-entity connections.
+      #
+      #   @return [Array<String>, nil]
+      optional :entity_ids, FinchAPI::Internal::Type::ArrayOf[String]
+
       # @!attribute data
       #   The body for the forwarded request. This value must be specified as either a
       #   string or a valid JSON object.
@@ -48,13 +57,15 @@ module FinchAPI
                FinchAPI::Internal::Type::HashOf[FinchAPI::Internal::Type::Unknown, nil?: true],
                nil?: true
 
-      # @!method initialize(method_:, route:, data: nil, params: nil, request_headers: nil, request_options: {})
+      # @!method initialize(method_:, route:, entity_ids: nil, data: nil, params: nil, request_headers: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {FinchAPI::Models::RequestForwardingForwardParams} for more details.
       #
       #   @param method_ [String] The HTTP method for the forwarded request. Valid values include: `GET` , `POST`
       #
       #   @param route [String] The URL route path for the forwarded request. This value must begin with a forwa
+      #
+      #   @param entity_ids [Array<String>] The entity IDs to specify which entities' data to access. Provide exactly one en
       #
       #   @param data [String, nil] The body for the forwarded request. This value must be specified as either a str
       #

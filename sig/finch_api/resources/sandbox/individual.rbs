@@ -4,6 +4,7 @@ module FinchAPI
       class Individual
         def update: (
           String individual_id,
+          ?entity_ids: ::Array[String],
           ?dob: String?,
           ?emails: ::Array[FinchAPI::Sandbox::IndividualUpdateParams::Email]?,
           ?encrypted_ssn: String?,

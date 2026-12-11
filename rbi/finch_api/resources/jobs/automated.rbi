@@ -25,20 +25,39 @@ module FinchAPI
                 FinchAPI::Jobs::AutomatedCreateParams::Body::DataSyncAll::OrHash,
                 FinchAPI::Jobs::AutomatedCreateParams::Body::W4FormEmployeeSync::OrHash
               ),
+            entity_ids: T::Array[String],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(FinchAPI::Models::Jobs::AutomatedCreateResponse)
         end
-        def create(body:, request_options: {})
+        def create(
+          # Body param
+          body:,
+          # Query param: The entity IDs to specify which entities' data to access. Provide
+          # exactly one entity ID per request; a maximum of one is accepted. Required when
+          # the connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
+          request_options: {}
+        )
         end
 
         # Get an automated job by `job_id`.
         sig do
           params(
             job_id: String,
+            entity_ids: T::Array[String],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(FinchAPI::Jobs::AutomatedAsyncJob)
         end
-        def retrieve(job_id, request_options: {})
+        def retrieve(
+          job_id,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
+          request_options: {}
+        )
         end
 
         # Get all automated jobs. Automated jobs are completed by a machine. By default,
@@ -46,12 +65,18 @@ module FinchAPI
         # as data syncs, only the next scheduled job is shown.
         sig do
           params(
+            entity_ids: T::Array[String],
             limit: Integer,
             offset: Integer,
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(FinchAPI::Models::Jobs::AutomatedListResponse)
         end
         def list(
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           # Number of items to return
           limit: nil,
           # Index to start from (defaults to 0)

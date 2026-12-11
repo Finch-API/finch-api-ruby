@@ -34,13 +34,23 @@ module FinchAPI
           # how the Finch API responds.
           sig do
             params(
+              entity_ids: T::Array[String],
               connection_status: FinchAPI::ConnectionStatusType::OrSymbol,
               request_options: FinchAPI::RequestOptions::OrHash
             ).returns(
               FinchAPI::Models::Sandbox::Connections::AccountUpdateResponse
             )
           end
-          def update(connection_status: nil, request_options: {})
+          def update(
+            # Query param: The entity IDs to specify which entities' data to access. Provide
+            # exactly one entity ID per request; a maximum of one is accepted. Required when
+            # the connection has more than one entity — omitting it returns a `400`
+            # `invalid_request_error`. Optional for single-entity connections.
+            entity_ids: nil,
+            # Body param
+            connection_status: nil,
+            request_options: {}
+          )
           end
 
           # @api private

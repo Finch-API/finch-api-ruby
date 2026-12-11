@@ -2,12 +2,19 @@ module FinchAPI
   module Models
     module Sandbox
       type directory_create_params =
-        { body: ::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body] }
+        {
+          entity_ids: ::Array[String],
+          body: ::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body]
+        }
         & FinchAPI::Internal::Type::request_parameters
 
       class DirectoryCreateParams < FinchAPI::Internal::Type::BaseModel
         extend FinchAPI::Internal::Type::RequestParameters::Converter
         include FinchAPI::Internal::Type::RequestParameters
+
+        attr_reader entity_ids: ::Array[String]?
+
+        def entity_ids=: (::Array[String]) -> ::Array[String]
 
         attr_reader body: ::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body]?
 
@@ -16,11 +23,13 @@ module FinchAPI
         ) -> ::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body]
 
         def initialize: (
+          ?entity_ids: ::Array[String],
           ?body: ::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body],
           ?request_options: FinchAPI::request_opts
         ) -> void
 
         def to_hash: -> {
+          entity_ids: ::Array[String],
           body: ::Array[FinchAPI::Sandbox::DirectoryCreateParams::Body],
           request_options: FinchAPI::RequestOptions
         }

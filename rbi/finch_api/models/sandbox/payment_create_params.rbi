@@ -15,6 +15,16 @@ module FinchAPI
             )
           end
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         sig { returns(T.nilable(Date)) }
         attr_reader :end_date
 
@@ -49,6 +59,7 @@ module FinchAPI
 
         sig do
           params(
+            entity_ids: T::Array[String],
             end_date: Date,
             pay_statements:
               T::Array[
@@ -59,6 +70,11 @@ module FinchAPI
           ).returns(T.attached_class)
         end
         def self.new(
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
           end_date: nil,
           # Array of pay statements to include in the payment.
           pay_statements: nil,
@@ -70,6 +86,7 @@ module FinchAPI
         sig do
           override.returns(
             {
+              entity_ids: T::Array[String],
               end_date: Date,
               pay_statements:
                 T::Array[FinchAPI::Sandbox::PaymentCreateParams::PayStatement],

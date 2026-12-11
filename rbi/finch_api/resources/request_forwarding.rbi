@@ -11,6 +11,7 @@ module FinchAPI
         params(
           method_: String,
           route: String,
+          entity_ids: T::Array[String],
           data: T.nilable(String),
           params: T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
           request_headers: T.nilable(T::Hash[Symbol, T.nilable(T.anything)]),
@@ -18,21 +19,26 @@ module FinchAPI
         ).returns(FinchAPI::Models::RequestForwardingForwardResponse)
       end
       def forward(
-        # The HTTP method for the forwarded request. Valid values include: `GET` , `POST`
-        # , `PUT` , `DELETE` , and `PATCH`.
+        # Body param: The HTTP method for the forwarded request. Valid values include:
+        # `GET` , `POST` , `PUT` , `DELETE` , and `PATCH`.
         method_:,
-        # The URL route path for the forwarded request. This value must begin with a
-        # forward-slash ( / ) and may only contain alphanumeric characters, hyphens, and
-        # underscores.
+        # Body param: The URL route path for the forwarded request. This value must begin
+        # with a forward-slash ( / ) and may only contain alphanumeric characters,
+        # hyphens, and underscores.
         route:,
-        # The body for the forwarded request. This value must be specified as either a
-        # string or a valid JSON object.
+        # Query param: The entity IDs to specify which entities' data to access. Provide
+        # exactly one entity ID per request; a maximum of one is accepted. Required when
+        # the connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        entity_ids: nil,
+        # Body param: The body for the forwarded request. This value must be specified as
+        # either a string or a valid JSON object.
         data: nil,
-        # The query parameters for the forwarded request. This value must be specified as
-        # a valid JSON object rather than a query string.
+        # Body param: The query parameters for the forwarded request. This value must be
+        # specified as a valid JSON object rather than a query string.
         params: nil,
-        # The HTTP headers to include on the forwarded request. This value must be
-        # specified as an object of key-value pairs. Example:
+        # Body param: The HTTP headers to include on the forwarded request. This value
+        # must be specified as an object of key-value pairs. Example:
         # `{"Content-Type": "application/xml", "X-API-Version": "v1" }`
         request_headers: nil,
         request_options: {}

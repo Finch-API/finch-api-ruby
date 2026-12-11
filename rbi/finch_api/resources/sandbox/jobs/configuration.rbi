@@ -7,11 +7,21 @@ module FinchAPI
         class Configuration
           # Get configurations for sandbox jobs
           sig do
-            params(request_options: FinchAPI::RequestOptions::OrHash).returns(
+            params(
+              entity_ids: T::Array[String],
+              request_options: FinchAPI::RequestOptions::OrHash
+            ).returns(
               T::Array[FinchAPI::Sandbox::Jobs::SandboxJobConfiguration]
             )
           end
-          def retrieve(request_options: {})
+          def retrieve(
+            # The entity IDs to specify which entities' data to access. Provide exactly one
+            # entity ID per request; a maximum of one is accepted. Required when the
+            # connection has more than one entity — omitting it returns a `400`
+            # `invalid_request_error`. Optional for single-entity connections.
+            entity_ids: nil,
+            request_options: {}
+          )
           end
 
           # Update configurations for sandbox jobs
@@ -21,10 +31,22 @@ module FinchAPI
                 FinchAPI::Sandbox::Jobs::SandboxJobConfiguration::CompletionStatus::OrSymbol,
               type:
                 FinchAPI::Sandbox::Jobs::SandboxJobConfiguration::Type::OrSymbol,
+              entity_ids: T::Array[String],
               request_options: FinchAPI::RequestOptions::OrHash
             ).returns(FinchAPI::Sandbox::Jobs::SandboxJobConfiguration)
           end
-          def update(completion_status:, type:, request_options: {})
+          def update(
+            # Body param
+            completion_status:,
+            # Body param
+            type:,
+            # Query param: The entity IDs to specify which entities' data to access. Provide
+            # exactly one entity ID per request; a maximum of one is accepted. Required when
+            # the connection has more than one entity — omitting it returns a `400`
+            # `invalid_request_error`. Optional for single-entity connections.
+            entity_ids: nil,
+            request_options: {}
+          )
           end
 
           # @api private

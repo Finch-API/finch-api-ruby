@@ -11,6 +11,7 @@ module FinchAPI
           locations: ::Array[FinchAPI::Location?]?,
           primary_email: String?,
           primary_phone_number: String?,
+          ?entity_ids: ::Array[String],
           ?request_options: FinchAPI::request_opts
         ) -> FinchAPI::Models::Sandbox::CompanyUpdateResponse
 

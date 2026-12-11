@@ -18,18 +18,41 @@ module FinchAPI
         sig { returns(String) }
         attr_accessor :job_id
 
+        # The entity IDs to specify which entities' data to access. Provide exactly one
+        # entity ID per request; a maximum of one is accepted. Required when the
+        # connection has more than one entity — omitting it returns a `400`
+        # `invalid_request_error`. Optional for single-entity connections.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :entity_ids
+
+        sig { params(entity_ids: T::Array[String]).void }
+        attr_writer :entity_ids
+
         sig do
           params(
             job_id: String,
+            entity_ids: T::Array[String],
             request_options: FinchAPI::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
-        def self.new(job_id:, request_options: {})
+        def self.new(
+          job_id:,
+          # The entity IDs to specify which entities' data to access. Provide exactly one
+          # entity ID per request; a maximum of one is accepted. Required when the
+          # connection has more than one entity — omitting it returns a `400`
+          # `invalid_request_error`. Optional for single-entity connections.
+          entity_ids: nil,
+          request_options: {}
+        )
         end
 
         sig do
           override.returns(
-            { job_id: String, request_options: FinchAPI::RequestOptions }
+            {
+              job_id: String,
+              entity_ids: T::Array[String],
+              request_options: FinchAPI::RequestOptions
+            }
           )
         end
         def to_hash

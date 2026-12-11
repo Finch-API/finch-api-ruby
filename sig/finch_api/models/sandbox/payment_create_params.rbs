@@ -3,6 +3,7 @@ module FinchAPI
     module Sandbox
       type payment_create_params =
         {
+          entity_ids: ::Array[String],
           end_date: Date,
           pay_statements: ::Array[FinchAPI::Sandbox::PaymentCreateParams::PayStatement],
           start_date: Date
@@ -12,6 +13,10 @@ module FinchAPI
       class PaymentCreateParams < FinchAPI::Internal::Type::BaseModel
         extend FinchAPI::Internal::Type::RequestParameters::Converter
         include FinchAPI::Internal::Type::RequestParameters
+
+        attr_reader entity_ids: ::Array[String]?
+
+        def entity_ids=: (::Array[String]) -> ::Array[String]
 
         attr_reader end_date: Date?
 
@@ -28,6 +33,7 @@ module FinchAPI
         def start_date=: (Date) -> Date
 
         def initialize: (
+          ?entity_ids: ::Array[String],
           ?end_date: Date,
           ?pay_statements: ::Array[FinchAPI::Sandbox::PaymentCreateParams::PayStatement],
           ?start_date: Date,
@@ -35,6 +41,7 @@ module FinchAPI
         ) -> void
 
         def to_hash: -> {
+          entity_ids: ::Array[String],
           end_date: Date,
           pay_statements: ::Array[FinchAPI::Sandbox::PaymentCreateParams::PayStatement],
           start_date: Date,

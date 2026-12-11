@@ -12,8 +12,9 @@ class FinchAPI::Test::Resources::Jobs::ManualTest < FinchAPI::Test::ResourceTest
 
     assert_pattern do
       response => {
-        body: ^(FinchAPI::Internal::Type::ArrayOf[FinchAPI::Internal::Type::Unknown, nil?: true]) | nil,
+        body: ^(FinchAPI::Internal::Type::ArrayOf[FinchAPI::Internal::Type::Unknown]) | nil,
         job_id: String,
+        sla_deadline: Time,
         status: FinchAPI::Jobs::ManualAsyncJob::Status
       }
     end

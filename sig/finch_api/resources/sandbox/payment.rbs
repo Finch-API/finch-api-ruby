@@ -3,6 +3,7 @@ module FinchAPI
     class Sandbox
       class Payment
         def create: (
+          ?entity_ids: ::Array[String],
           ?end_date: Date,
           ?pay_statements: ::Array[FinchAPI::Sandbox::PaymentCreateParams::PayStatement],
           ?start_date: Date,

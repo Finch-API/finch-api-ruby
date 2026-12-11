@@ -4,6 +4,9 @@ module FinchAPI
   module Resources
     class Jobs
       class Automated
+        # Some parameter documentations has been truncated, see
+        # {FinchAPI::Models::Jobs::AutomatedCreateParams} for more details.
+        #
         # Enqueue an automated job.
         #
         # `data_sync_all`: Enqueue a job to re-sync all data for a connection.
@@ -19,9 +22,12 @@ module FinchAPI
         # This endpoint is available for _Scale_ tier customers as an add-on. To request
         # access to this endpoint, please contact your Finch account manager.
         #
-        # @overload create(body:, request_options: {})
+        # @overload create(body:, entity_ids: nil, request_options: {})
         #
-        # @param body [FinchAPI::Models::Jobs::AutomatedCreateParams::Body::DataSyncAll, FinchAPI::Models::Jobs::AutomatedCreateParams::Body::W4FormEmployeeSync]
+        # @param body [FinchAPI::Models::Jobs::AutomatedCreateParams::Body::DataSyncAll, FinchAPI::Models::Jobs::AutomatedCreateParams::Body::W4FormEmployeeSync] Body param
+        #
+        # @param entity_ids [Array<String>] Query param: The entity IDs to specify which entities' data to access. Provide e
+        #
         # @param request_options [FinchAPI::RequestOptions, Hash{Symbol=>Object}, nil]
         #
         # @return [FinchAPI::Models::Jobs::AutomatedCreateResponse]
@@ -29,9 +35,11 @@ module FinchAPI
         # @see FinchAPI::Models::Jobs::AutomatedCreateParams
         def create(params)
           parsed, options = FinchAPI::Jobs::AutomatedCreateParams.dump_request(params)
+          query = FinchAPI::Internal::Util.encode_query_params(parsed.except(:body))
           @client.request(
             method: :post,
             path: "jobs/automated",
+            query: query,
             body: parsed[:body],
             model: FinchAPI::Models::Jobs::AutomatedCreateResponse,
             security: {bearer_auth: true},
@@ -39,31 +47,45 @@ module FinchAPI
           )
         end
 
+        # Some parameter documentations has been truncated, see
+        # {FinchAPI::Models::Jobs::AutomatedRetrieveParams} for more details.
+        #
         # Get an automated job by `job_id`.
         #
-        # @overload retrieve(job_id, request_options: {})
+        # @overload retrieve(job_id, entity_ids: nil, request_options: {})
         #
         # @param job_id [String]
+        #
+        # @param entity_ids [Array<String>] The entity IDs to specify which entities' data to access. Provide exactly one en
+        #
         # @param request_options [FinchAPI::RequestOptions, Hash{Symbol=>Object}, nil]
         #
         # @return [FinchAPI::Models::Jobs::AutomatedAsyncJob]
         #
         # @see FinchAPI::Models::Jobs::AutomatedRetrieveParams
         def retrieve(job_id, params = {})
+          parsed, options = FinchAPI::Jobs::AutomatedRetrieveParams.dump_request(params)
+          query = FinchAPI::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
             path: ["jobs/automated/%1$s", job_id],
+            query: query,
             model: FinchAPI::Jobs::AutomatedAsyncJob,
             security: {bearer_auth: true},
-            options: params[:request_options]
+            options: options
           )
         end
 
+        # Some parameter documentations has been truncated, see
+        # {FinchAPI::Models::Jobs::AutomatedListParams} for more details.
+        #
         # Get all automated jobs. Automated jobs are completed by a machine. By default,
         # jobs are sorted in descending order by submission time. For scheduled jobs such
         # as data syncs, only the next scheduled job is shown.
         #
-        # @overload list(limit: nil, offset: nil, request_options: {})
+        # @overload list(entity_ids: nil, limit: nil, offset: nil, request_options: {})
+        #
+        # @param entity_ids [Array<String>] The entity IDs to specify which entities' data to access. Provide exactly one en
         #
         # @param limit [Integer] Number of items to return
         #
