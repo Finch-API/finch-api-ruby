@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.1.0-alpha.63](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.62...v0.1.0-alpha.63) (2026-12-11)
+
+
+### Features
+
+* **benefit-plan-admin:** accept coverage date, individual and plan filters on the list endpoints [DDR-1177] ([574f48d](https://github.com/Finch-API/finch-api-ruby/commit/574f48d7664249003272be91e078f01435f4aa70))
+* **benefits:** report pending employer approval on Paycom deduction jobs ([b2e3204](https://github.com/Finch-API/finch-api-ruby/commit/b2e3204daeea2527b896b17e8817c3fefa6ed9f2))
+* **benefits:** return 422 when no payroll codes are mapped on benefits read [DDR-1016] ([efdf342](https://github.com/Finch-API/finch-api-ruby/commit/efdf342fefdbaba95be120ada9f5dfd1c0cffec1))
+* **manual_task:** expose sla_deadline on GET /jobs/manual/{job_id} [DDR-705] ([c8cc082](https://github.com/Finch-API/finch-api-ruby/commit/c8cc082de9bcd1bf43d1cadfc6563aa12e595bf5))
+
+
+### Bug Fixes
+
+* **connect:** only auto-pick auth methods enabled for the application - DDR-1232 ([47d1d6c](https://github.com/Finch-API/finch-api-ruby/commit/47d1d6c4c0453f4c3f3dc28ea8a3380d51178544))
+* **connect:** treat allow_multi_account_connections as always true ([d5da63d](https://github.com/Finch-API/finch-api-ruby/commit/d5da63d78ce2f27c415b76e04dcb9f56ffe4d62e))
+
+
+### Chores
+
+* **api:** rebuild SDK ([8867f4b](https://github.com/Finch-API/finch-api-ruby/commit/8867f4bfa55570a8b568f2efeb841d41a0f3398e))
+* **codeowners:** DEVOPS-390 Transfer SDK ownership to Data Delivery ([#220](https://github.com/Finch-API/finch-api-ruby/issues/220)) ([f9a90d1](https://github.com/Finch-API/finch-api-ruby/commit/f9a90d1f0f7474238e4e3a11e9ea55f837d345f6))
+* **codeowners:** DEVOPS-390 Transfer SDK ownership to Data Delivery ([#4](https://github.com/Finch-API/finch-api-ruby/issues/4)) ([41ad78c](https://github.com/Finch-API/finch-api-ruby/commit/41ad78c8e97d71d32c78e93b95f56af2fa6e5255))
+* **codeowners:** transfer ownership to data delivery ([f9a90d1](https://github.com/Finch-API/finch-api-ruby/commit/f9a90d1f0f7474238e4e3a11e9ea55f837d345f6))
+* **codeowners:** transfer ownership to data delivery ([41ad78c](https://github.com/Finch-API/finch-api-ruby/commit/41ad78c8e97d71d32c78e93b95f56af2fa6e5255))
+
+
+### Documentation
+
+* **ben-admin:** publish dependent coverage start_date, end_date and status [DDR-1297] ([6339ce3](https://github.com/Finch-API/finch-api-ruby/commit/6339ce34b0f1a29d8fd58eea2881686c47d4268c))
+* pending employer approval on the manual job ([2ca23df](https://github.com/Finch-API/finch-api-ruby/commit/2ca23df8f732cd185a199e795835fb374487013e))
+* **spec:** document entity_ids on job-status, forward and sandbox endpoints [DDR-1244] ([25e7a1a](https://github.com/Finch-API/finch-api-ruby/commit/25e7a1af81dbf5ab45cc6217bd5097dd0288c540))
+
 ## [0.1.0-alpha.62](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.61...v0.1.0-alpha.62) (2026-10-30)
 
 
