@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0-alpha.64](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.63...v0.1.0-alpha.64) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ruby:** use the published prerelease version in the install example ([29dc29c](https://github.com/Finch-API/finch-api-ruby/commit/29dc29ce578c3cf3b0018c933005ef5c8643d878))
+* **ruby:** use the published prerelease version in the install example - DNG-2616 ([#6](https://github.com/Finch-API/finch-api-ruby/issues/6)) ([29dc29c](https://github.com/Finch-API/finch-api-ruby/commit/29dc29ce578c3cf3b0018c933005ef5c8643d878))
+
 ## [0.1.0-alpha.63](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.62...v0.1.0-alpha.63) (2026-12-11)
 
 

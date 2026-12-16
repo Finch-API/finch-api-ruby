@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module FinchAPI
-  VERSION = "0.1.0-alpha.63"
+  VERSION = "0.1.0-alpha.64"
 end
