@@ -90,6 +90,10 @@ module FinchAPI
               benefit_id: String,
               entity_ids: T::Array[String],
               individual_ids: T::Array[String],
+              individuals:
+                T::Array[
+                  FinchAPI::HRIS::Benefits::IndividualUnenrollManyParams::Individual::OrHash
+                ],
               request_options: FinchAPI::RequestOptions::OrHash
             ).returns(
               FinchAPI::HRIS::Benefits::UnenrolledIndividualBenefitResponse
@@ -103,8 +107,12 @@ module FinchAPI
             # the connection has more than one entity — omitting it returns a `400`
             # `invalid_request_error`. Optional for single-entity connections.
             entity_ids: nil,
-            # Body param: Array of individual_ids to unenroll.
+            # Body param: Array of individual_ids to unenroll. Each unenroll takes effect
+            # right away.
             individual_ids: nil,
+            # Body param: Array of individuals to unenroll, each with an optional effective
+            # date. Sending the same `individual_id` twice with different dates returns 400.
+            individuals: nil,
             request_options: {}
           )
           end
