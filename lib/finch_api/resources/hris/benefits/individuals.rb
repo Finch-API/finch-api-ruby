@@ -109,13 +109,15 @@ module FinchAPI
           #
           # Unenroll individuals from a deduction or contribution
           #
-          # @overload unenroll_many(benefit_id, entity_ids: nil, individual_ids: nil, request_options: {})
+          # @overload unenroll_many(benefit_id, entity_ids: nil, individual_ids: nil, individuals: nil, request_options: {})
           #
           # @param benefit_id [String] Path param
           #
           # @param entity_ids [Array<String>] Query param: The entity IDs to specify which entities' data to access. Provide e
           #
-          # @param individual_ids [Array<String>] Body param: Array of individual_ids to unenroll.
+          # @param individual_ids [Array<String>] Body param: Array of individual_ids to unenroll. Each unenroll takes effect righ
+          #
+          # @param individuals [Array<FinchAPI::Models::HRIS::Benefits::IndividualUnenrollManyParams::Individual>] Body param: Array of individuals to unenroll, each with an optional effective da
           #
           # @param request_options [FinchAPI::RequestOptions, Hash{Symbol=>Object}, nil]
           #

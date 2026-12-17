@@ -27,6 +27,7 @@ module FinchAPI
             String benefit_id,
             ?entity_ids: ::Array[String],
             ?individual_ids: ::Array[String],
+            ?individuals: ::Array[FinchAPI::HRIS::Benefits::IndividualUnenrollManyParams::Individual],
             ?request_options: FinchAPI::request_opts
           ) -> FinchAPI::HRIS::Benefits::UnenrolledIndividualBenefitResponse
 
