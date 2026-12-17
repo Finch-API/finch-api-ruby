@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.0-alpha.66](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.65...v0.1.0-alpha.66) (2026-12-17)
+
+
+### Features
+
+* **benefits:** don't reuse an unenroll task when the stop date changes - DDR-1360 ([67b0540](https://github.com/Finch-API/finch-api-ruby/commit/67b054007472c1bca5a05dfb1ff96f51b6c2a2db))
+
+
+### Chores
+
+* **api:** rebuild SDK ([b47b739](https://github.com/Finch-API/finch-api-ruby/commit/b47b739d38bb3bddf0914fe03ee4625b878e7d9d))
+
 ## [0.1.0-alpha.65](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.64...v0.1.0-alpha.65) (2026-12-17)
 
 
