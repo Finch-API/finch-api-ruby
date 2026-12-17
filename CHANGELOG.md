@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-alpha.65](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.64...v0.1.0-alpha.65) (2026-12-17)
+
+
+### Bug Fixes
+
+* **sdk:** generate from staging without tracking pull requests - DNG-2616 ([90513b1](https://github.com/Finch-API/finch-api-ruby/commit/90513b142ff2de3197f59b904a5d472988895586))
+
 ## [0.1.0-alpha.64](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.63...v0.1.0-alpha.64) (2026-12-16)
 
 
