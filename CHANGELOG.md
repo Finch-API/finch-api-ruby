@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-alpha.67](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.66...v0.1.0-alpha.67) (2026-12-18)
+
+
+### Chores
+
+* **api:** rebuild SDK ([5030ecc](https://github.com/Finch-API/finch-api-ruby/commit/5030ecc9e525a37cd55a18540153e5c994a36e7f))
+
 ## [0.1.0-alpha.66](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.65...v0.1.0-alpha.66) (2026-12-17)
 
 
