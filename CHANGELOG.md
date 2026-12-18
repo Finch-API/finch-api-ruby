@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-alpha.68](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.67...v0.1.0-alpha.68) (2026-12-18)
+
+
+### Bug Fixes
+
+* **workspace:** mark every internal package private with no engines, and generate new ones the same way - DNG-2389 ([6b214a4](https://github.com/Finch-API/finch-api-ruby/commit/6b214a415043aa7984f9bb85aa5a876cc2784abf))
+
 ## [0.1.0-alpha.67](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.66...v0.1.0-alpha.67) (2026-12-18)
 
 
