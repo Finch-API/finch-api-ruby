@@ -10,6 +10,7 @@ module FinchAPI
         connection_type: FinchAPI::Models::Introspection::connection_type,
         products: ::Array[String],
         provider_id: String,
+        provider_version: String?,
         account_id: String?,
         authentication_methods: ::Array[FinchAPI::Introspection::AuthenticationMethod],
         company_id: String?,
@@ -38,6 +39,8 @@ module FinchAPI
       attr_accessor products: ::Array[String]
 
       attr_accessor provider_id: String
+
+      attr_accessor provider_version: String?
 
       attr_accessor account_id: String?
 
@@ -80,6 +83,7 @@ module FinchAPI
         connection_type: FinchAPI::Models::Introspection::connection_type,
         products: ::Array[String],
         provider_id: String,
+        provider_version: String?,
         ?account_id: String?,
         ?authentication_methods: ::Array[FinchAPI::Introspection::AuthenticationMethod],
         ?company_id: String?,
@@ -101,6 +105,7 @@ module FinchAPI
         connection_type: FinchAPI::Models::Introspection::connection_type,
         products: ::Array[String],
         provider_id: String,
+        provider_version: String?,
         account_id: String?,
         authentication_methods: ::Array[FinchAPI::Introspection::AuthenticationMethod],
         company_id: String?,

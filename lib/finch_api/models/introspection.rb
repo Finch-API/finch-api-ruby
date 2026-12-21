@@ -54,6 +54,15 @@ module FinchAPI
       #   @return [String]
       required :provider_id, String
 
+      # @!attribute provider_version
+      #   The version of the provider associated with the `access_token`, when the
+      #   provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
+      #   Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
+      #   provider.
+      #
+      #   @return [String, nil]
+      required :provider_version, String, nil?: true
+
       # @!attribute account_id
       #   @deprecated
       #
@@ -126,7 +135,7 @@ module FinchAPI
       #   @return [String, nil]
       optional :username, String, nil?: true
 
-      # @!method initialize(id:, client_id:, client_type:, connection_id:, connection_status:, connection_type:, products:, provider_id:, account_id: nil, authentication_methods: nil, company_id: nil, customer_email: nil, customer_id: nil, customer_name: nil, entities: nil, manual: nil, payroll_provider_id: nil, username: nil)
+      # @!method initialize(id:, client_id:, client_type:, connection_id:, connection_status:, connection_type:, products:, provider_id:, provider_version:, account_id: nil, authentication_methods: nil, company_id: nil, customer_email: nil, customer_id: nil, customer_name: nil, entities: nil, manual: nil, payroll_provider_id: nil, username: nil)
       #   Some parameter documentations has been truncated, see
       #   {FinchAPI::Models::Introspection} for more details.
       #
@@ -145,6 +154,8 @@ module FinchAPI
       #   @param products [Array<String>] An array of the authorized products associated with the `access_token`.
       #
       #   @param provider_id [String] The ID of the provider associated with the `access_token`.
+      #
+      #   @param provider_version [String, nil] The version of the provider associated with the `access_token`, when the provide
       #
       #   @param account_id [String, nil] [DEPRECATED] Use `connection_id` to associate tokens with a Finch connection ins
       #
