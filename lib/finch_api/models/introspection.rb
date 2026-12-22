@@ -60,8 +60,8 @@ module FinchAPI
       #   Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
       #   provider.
       #
-      #   @return [String, nil]
-      required :provider_version, String, nil?: true
+      #   @return [Symbol, FinchAPI::Models::Introspection::ProviderVersion, nil]
+      required :provider_version, enum: -> { FinchAPI::Introspection::ProviderVersion }, nil?: true
 
       # @!attribute account_id
       #   @deprecated
@@ -155,7 +155,7 @@ module FinchAPI
       #
       #   @param provider_id [String] The ID of the provider associated with the `access_token`.
       #
-      #   @param provider_version [String, nil] The version of the provider associated with the `access_token`, when the provide
+      #   @param provider_version [Symbol, FinchAPI::Models::Introspection::ProviderVersion, nil] The version of the provider associated with the `access_token`, when the provide
       #
       #   @param account_id [String, nil] [DEPRECATED] Use `connection_id` to associate tokens with a Finch connection ins
       #
@@ -244,6 +244,22 @@ module FinchAPI
 
         FINCH = :finch
         PROVIDER = :provider
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # The version of the provider associated with the `access_token`, when the
+      # provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
+      # Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
+      # provider.
+      #
+      # @see FinchAPI::Models::Introspection#provider_version
+      module ProviderVersion
+        extend FinchAPI::Internal::Type::Enum
+
+        NEXT_GEN = :next_gen
+        CURRENT_GEN = :current_gen
 
         # @!method self.values
         #   @return [Array<Symbol>]
