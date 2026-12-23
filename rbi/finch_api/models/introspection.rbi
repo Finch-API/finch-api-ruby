@@ -49,6 +49,17 @@ module FinchAPI
       sig { returns(String) }
       attr_accessor :provider_id
 
+      # The version of the provider associated with the `access_token`, when the
+      # provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
+      # Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
+      # provider.
+      sig do
+        returns(
+          T.nilable(FinchAPI::Introspection::ProviderVersion::TaggedSymbol)
+        )
+      end
+      attr_accessor :provider_version
+
       # [DEPRECATED] Use `connection_id` to associate tokens with a Finch connection
       # instead of this account ID
       sig { returns(T.nilable(String)) }
@@ -129,6 +140,8 @@ module FinchAPI
           connection_type: FinchAPI::Introspection::ConnectionType::OrSymbol,
           products: T::Array[String],
           provider_id: String,
+          provider_version:
+            T.nilable(FinchAPI::Introspection::ProviderVersion::OrSymbol),
           account_id: T.nilable(String),
           authentication_methods:
             T::Array[FinchAPI::Introspection::AuthenticationMethod::OrHash],
@@ -161,6 +174,11 @@ module FinchAPI
         products:,
         # The ID of the provider associated with the `access_token`.
         provider_id:,
+        # The version of the provider associated with the `access_token`, when the
+        # provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
+        # Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
+        # provider.
+        provider_version:,
         # [DEPRECATED] Use `connection_id` to associate tokens with a Finch connection
         # instead of this account ID
         account_id: nil,
@@ -203,6 +221,8 @@ module FinchAPI
               FinchAPI::Introspection::ConnectionType::TaggedSymbol,
             products: T::Array[String],
             provider_id: String,
+            provider_version:
+              T.nilable(FinchAPI::Introspection::ProviderVersion::TaggedSymbol),
             account_id: T.nilable(String),
             authentication_methods:
               T::Array[FinchAPI::Introspection::AuthenticationMethod],
@@ -347,6 +367,39 @@ module FinchAPI
         sig do
           override.returns(
             T::Array[FinchAPI::Introspection::ConnectionType::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # The version of the provider associated with the `access_token`, when the
+      # provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
+      # Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
+      # provider.
+      module ProviderVersion
+        extend FinchAPI::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, FinchAPI::Introspection::ProviderVersion)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        NEXT_GEN =
+          T.let(
+            :next_gen,
+            FinchAPI::Introspection::ProviderVersion::TaggedSymbol
+          )
+        CURRENT_GEN =
+          T.let(
+            :current_gen,
+            FinchAPI::Introspection::ProviderVersion::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[FinchAPI::Introspection::ProviderVersion::TaggedSymbol]
           )
         end
         def self.values

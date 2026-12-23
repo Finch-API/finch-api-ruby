@@ -10,6 +10,7 @@ module FinchAPI
         connection_type: FinchAPI::Models::Introspection::connection_type,
         products: ::Array[String],
         provider_id: String,
+        provider_version: FinchAPI::Models::Introspection::provider_version?,
         account_id: String?,
         authentication_methods: ::Array[FinchAPI::Introspection::AuthenticationMethod],
         company_id: String?,
@@ -38,6 +39,8 @@ module FinchAPI
       attr_accessor products: ::Array[String]
 
       attr_accessor provider_id: String
+
+      attr_accessor provider_version: FinchAPI::Models::Introspection::provider_version?
 
       attr_accessor account_id: String?
 
@@ -80,6 +83,7 @@ module FinchAPI
         connection_type: FinchAPI::Models::Introspection::connection_type,
         products: ::Array[String],
         provider_id: String,
+        provider_version: FinchAPI::Models::Introspection::provider_version?,
         ?account_id: String?,
         ?authentication_methods: ::Array[FinchAPI::Introspection::AuthenticationMethod],
         ?company_id: String?,
@@ -101,6 +105,7 @@ module FinchAPI
         connection_type: FinchAPI::Models::Introspection::connection_type,
         products: ::Array[String],
         provider_id: String,
+        provider_version: FinchAPI::Models::Introspection::provider_version?,
         account_id: String?,
         authentication_methods: ::Array[FinchAPI::Introspection::AuthenticationMethod],
         company_id: String?,
@@ -171,6 +176,17 @@ module FinchAPI
         PROVIDER: :provider
 
         def self?.values: -> ::Array[FinchAPI::Models::Introspection::connection_type]
+      end
+
+      type provider_version = :next_gen | :current_gen
+
+      module ProviderVersion
+        extend FinchAPI::Internal::Type::Enum
+
+        NEXT_GEN: :next_gen
+        CURRENT_GEN: :current_gen
+
+        def self?.values: -> ::Array[FinchAPI::Models::Introspection::provider_version]
       end
 
       type authentication_method =
