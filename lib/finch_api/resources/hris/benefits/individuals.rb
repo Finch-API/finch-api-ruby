@@ -115,7 +115,7 @@ module FinchAPI
           #
           # @param entity_ids [Array<String>] Query param: The entity IDs to specify which entities' data to access. Provide e
           #
-          # @param individual_ids [Array<String>] Body param: Array of individual_ids to unenroll. Each unenroll takes effect righ
+          # @param individual_ids [Array<String>] Body param: Array of individual_ids to unenroll, without an effective date: each
           #
           # @param individuals [Array<FinchAPI::Models::HRIS::Benefits::IndividualUnenrollManyParams::Individual>] Body param: Array of individuals to unenroll, each with an optional effective da
           #

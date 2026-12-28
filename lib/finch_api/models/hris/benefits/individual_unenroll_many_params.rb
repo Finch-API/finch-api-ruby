@@ -24,7 +24,9 @@ module FinchAPI
           optional :entity_ids, FinchAPI::Internal::Type::ArrayOf[String]
 
           # @!attribute individual_ids
-          #   Array of individual_ids to unenroll. Each unenroll takes effect right away.
+          #   Array of individual_ids to unenroll, without an effective date: each one is
+          #   processed as soon as Finch receives it. To set an effective date, send
+          #   `individuals` instead.
           #
           #   @return [Array<String>, nil]
           optional :individual_ids, FinchAPI::Internal::Type::ArrayOf[String]
@@ -46,7 +48,7 @@ module FinchAPI
           #
           #   @param entity_ids [Array<String>] The entity IDs to specify which entities' data to access. Provide exactly one en
           #
-          #   @param individual_ids [Array<String>] Array of individual_ids to unenroll. Each unenroll takes effect right away.
+          #   @param individual_ids [Array<String>] Array of individual_ids to unenroll, without an effective date: each one is proc
           #
           #   @param individuals [Array<FinchAPI::Models::HRIS::Benefits::IndividualUnenrollManyParams::Individual>] Array of individuals to unenroll, each with an optional effective date. Sending
           #
@@ -60,15 +62,14 @@ module FinchAPI
             required :individual_id, String
 
             # @!attribute effective_date
-            #   The date the unenrollment will take effect. Missing, null, today or a past date
-            #   unenrolls right away. On automated integrations, when every individual in the
-            #   request shares one future date, the unenrollment is held until 00:00 UTC on that
-            #   date. When a request mixes due-now and future dates, or uses different future
-            #   dates, the future-dated individuals are unenrolled manually, as on assisted
-            #   integrations; sandbox integrations return 400 instead. On assisted integrations,
-            #   a future-dated unenrollment is worked right away, with the date entered as the
-            #   stop date where the provider supports one, otherwise on that date. Automated
-            #   integrations that process requests synchronously return 400 for a future date.
+            #   The date the unenrollment takes effect. Missing, null, today or a past date
+            #   means now. On automated integrations, when every individual in the request
+            #   shares one future date, the unenrollment is held until 00:00 UTC on that date.
+            #   When a request mixes dates, the due-now individuals run right away and the
+            #   future-dated ones become assisted tasks, as with enroll; sandbox integrations
+            #   return 400 instead. On assisted integrations, Finch starts work on the effective
+            #   date. Automated integrations that process requests synchronously return 400 for
+            #   a future date.
             #
             #   @return [Date, nil]
             optional :effective_date, Date, nil?: true
@@ -80,7 +81,7 @@ module FinchAPI
             #
             #   @param individual_id [String] Finch id of the individual to unenroll
             #
-            #   @param effective_date [Date, nil] The date the unenrollment will take effect. Missing, null, today or a past date
+            #   @param effective_date [Date, nil] The date the unenrollment takes effect. Missing, null, today or a past date mean
           end
         end
       end
