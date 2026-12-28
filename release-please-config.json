@@ -60,6 +60,7 @@
     }
   ],
   "release-type": "ruby",
+  "component": "finch-api",
   "version-file": "lib/finch_api/version.rb",
   "extra-files": [
     "README.md"

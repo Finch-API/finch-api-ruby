@@ -51,6 +51,7 @@ class FinchAPI::Test::Resources::AccountTest < FinchAPI::Test::ResourceTest
         connection_type: FinchAPI::Introspection::ConnectionType,
         products: ^(FinchAPI::Internal::Type::ArrayOf[String]),
         provider_id: String,
+        provider_version: FinchAPI::Introspection::ProviderVersion | nil,
         account_id: String | nil,
         authentication_methods: ^(FinchAPI::Internal::Type::ArrayOf[FinchAPI::Introspection::AuthenticationMethod]) | nil,
         company_id: String | nil,

@@ -94,15 +94,8 @@ module FinchAPI
               )
             end
 
-          sig do
-            returns(
-              T::Array[
-                FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier
-              ]
-            )
-          end
-          attr_accessor :tiers
-
+          # Company match type. Supported values: "match" (a formula with tiers) or
+          # "percent" (a flat percent of pay).
           sig do
             returns(
               FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
@@ -110,33 +103,110 @@ module FinchAPI
           end
           attr_accessor :type
 
-          # The company match for this benefit.
+          # Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not
+          # used for type=match.
+          sig { returns(T.nilable(Integer)) }
+          attr_reader :amount
+
+          sig { params(amount: Integer).void }
+          attr_writer :amount
+
+          # Required when type=match. Not used for type=percent.
+          sig do
+            returns(
+              T.nilable(
+                T::Array[
+                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier
+                ]
+              )
+            )
+          end
+          attr_reader :tiers
+
           sig do
             params(
               tiers:
                 T::Array[
                   FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier::OrHash
-                ],
+                ]
+            ).void
+          end
+          attr_writer :tiers
+
+          # The company match for this benefit.
+          sig do
+            params(
               type:
-                FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::OrSymbol
+                FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::OrSymbol,
+              amount: Integer,
+              tiers:
+                T::Array[
+                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier::OrHash
+                ]
             ).returns(T.attached_class)
           end
-          def self.new(tiers:, type:)
+          def self.new(
+            # Company match type. Supported values: "match" (a formula with tiers) or
+            # "percent" (a flat percent of pay).
+            type:,
+            # Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not
+            # used for type=match.
+            amount: nil,
+            # Required when type=match. Not used for type=percent.
+            tiers: nil
+          )
           end
 
           sig do
             override.returns(
               {
+                type:
+                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol,
+                amount: Integer,
                 tiers:
                   T::Array[
                     FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier
-                  ],
-                type:
-                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
+                  ]
               }
             )
           end
           def to_hash
+          end
+
+          # Company match type. Supported values: "match" (a formula with tiers) or
+          # "percent" (a flat percent of pay).
+          module Type
+            extend FinchAPI::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            MATCH =
+              T.let(
+                :match,
+                FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
+              )
+            PERCENT =
+              T.let(
+                :percent,
+                FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
           end
 
           class Tier < FinchAPI::Internal::Type::BaseModel
@@ -164,35 +234,6 @@ module FinchAPI
 
             sig { override.returns({ match: Integer, threshold: Integer }) }
             def to_hash
-            end
-          end
-
-          module Type
-            extend FinchAPI::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            MATCH =
-              T.let(
-                :match,
-                FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
             end
           end
         end

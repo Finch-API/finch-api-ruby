@@ -47,22 +47,52 @@ module FinchAPI
 
         # @see FinchAPI::Models::HRIS::CompanyBenefit#company_contribution
         class CompanyContribution < FinchAPI::Internal::Type::BaseModel
-          # @!attribute tiers
-          #
-          #   @return [Array<FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Tier>]
-          required :tiers,
-                   -> { FinchAPI::Internal::Type::ArrayOf[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier] }
-
           # @!attribute type
+          #   Company match type. Supported values: "match" (a formula with tiers) or
+          #   "percent" (a flat percent of pay).
           #
           #   @return [Symbol, FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Type]
           required :type, enum: -> { FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Type }
 
-          # @!method initialize(tiers:, type:)
+          # @!attribute amount
+          #   Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not
+          #   used for type=match.
+          #
+          #   @return [Integer, nil]
+          optional :amount, Integer
+
+          # @!attribute tiers
+          #   Required when type=match. Not used for type=percent.
+          #
+          #   @return [Array<FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Tier>, nil]
+          optional :tiers,
+                   -> { FinchAPI::Internal::Type::ArrayOf[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier] }
+
+          # @!method initialize(type:, amount: nil, tiers: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution} for more details.
+          #
           #   The company match for this benefit.
           #
-          #   @param tiers [Array<FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Tier>]
-          #   @param type [Symbol, FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Type]
+          #   @param type [Symbol, FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Type] Company match type. Supported values: "match" (a formula with tiers) or "percent
+          #
+          #   @param amount [Integer] Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not
+          #
+          #   @param tiers [Array<FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::Tier>] Required when type=match. Not used for type=percent.
+
+          # Company match type. Supported values: "match" (a formula with tiers) or
+          # "percent" (a flat percent of pay).
+          #
+          # @see FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution#type
+          module Type
+            extend FinchAPI::Internal::Type::Enum
+
+            MATCH = :match
+            PERCENT = :percent
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
 
           class Tier < FinchAPI::Internal::Type::BaseModel
             # @!attribute match
@@ -78,16 +108,6 @@ module FinchAPI
             # @!method initialize(match:, threshold:)
             #   @param match [Integer]
             #   @param threshold [Integer]
-          end
-
-          # @see FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution#type
-          module Type
-            extend FinchAPI::Internal::Type::Enum
-
-            MATCH = :match
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
           end
         end
       end

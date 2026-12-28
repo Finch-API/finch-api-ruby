@@ -39,24 +39,46 @@ module FinchAPI
 
         type company_contribution =
           {
-            tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier],
-            type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_
+            type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_,
+            amount: Integer,
+            tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]
           }
 
         class CompanyContribution < FinchAPI::Internal::Type::BaseModel
-          attr_accessor tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]
-
           attr_accessor type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_
 
+          attr_reader amount: Integer?
+
+          def amount=: (Integer) -> Integer
+
+          attr_reader tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]?
+
+          def tiers=: (
+            ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]
+          ) -> ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]
+
           def initialize: (
-            tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier],
-            type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_
+            type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_,
+            ?amount: Integer,
+            ?tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]
           ) -> void
 
           def to_hash: -> {
-            tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier],
-            type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_
+            type: FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_,
+            amount: Integer,
+            tiers: ::Array[FinchAPI::HRIS::CompanyBenefit::CompanyContribution::Tier]
           }
+
+          type type_ = :match | :percent
+
+          module Type
+            extend FinchAPI::Internal::Type::Enum
+
+            MATCH: :match
+            PERCENT: :percent
+
+            def self?.values: -> ::Array[FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_]
+          end
 
           type tier = { match: Integer, threshold: Integer }
 
@@ -68,16 +90,6 @@ module FinchAPI
             def initialize: (match: Integer, threshold: Integer) -> void
 
             def to_hash: -> { match: Integer, threshold: Integer }
-          end
-
-          type type_ = :match
-
-          module Type
-            extend FinchAPI::Internal::Type::Enum
-
-            MATCH: :match
-
-            def self?.values: -> ::Array[FinchAPI::Models::HRIS::CompanyBenefit::CompanyContribution::type_]
           end
         end
       end
