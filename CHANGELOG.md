@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.1.0-alpha.69](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.68...v0.1.0-alpha.69) (2026-12-28)
+
+
+### Features
+
+* **benefits:** allow a flat percent company match [DDR-1463] ([1745a2a](https://github.com/Finch-API/finch-api-ruby/commit/1745a2aa9e3b93780cd99fede80f3af3c30870bf))
+* **introspect:** return provider_version for adp wfn connections - DDR-1456 ([d2c4e32](https://github.com/Finch-API/finch-api-ruby/commit/d2c4e322f5b83e75e83efa1716c4ecc0125b23c7))
+
+
+### Chores
+
+* **api:** rebuild SDK ([0dff025](https://github.com/Finch-API/finch-api-ruby/commit/0dff025e543ad345d8a74699ce94d42208e25ffb))
+
+
+### Documentation
+
+* **spec:** describe assisted future-dated unenrolls as worked on their date - DDR-1460 ([b90b40b](https://github.com/Finch-API/finch-api-ruby/commit/b90b40b8600c5fe1a823a6f13e8cad4302e88e5c))
+
+
+### Refactors
+
+* **introspect:** type provider_version as an enum - DDR-1456 ([357c883](https://github.com/Finch-API/finch-api-ruby/commit/357c88390893319e6d7b61e59649e42d1d33c9f8))
+
 ## [0.1.0-alpha.68](https://github.com/Finch-API/finch-api-ruby/compare/v0.1.0-alpha.67...v0.1.0-alpha.68) (2026-12-18)
 
 
