@@ -11,7 +11,7 @@ GIT
 PATH
   remote: .
   specs:
-    finch-api (0.1.0.pre.alpha.68)
+    finch-api (0.1.0.pre.alpha.69)
       cgi
       connection_pool
 
